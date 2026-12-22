@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маленький подарок ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+    --green:#123d30;
+    --pink:#f3a9c1;
+    --pink-light:#ffd2df;
+    --cream:#fff7f0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Comfortaa',sans-serif;background:var(--green);color:var(--cream);overflow-x:hidden}
+button{font-family:inherit;border:0;cursor:pointer}
+.hidden{display:none!important}
+
+/* ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА */
+#languageSwitch{
+    position:fixed;top:15px;right:15px;z-index:20001;
+    display:flex;gap:4px;padding:5px;border:1px solid #f3a9c188;
+    border-radius:30px;background:#09271de8;box-shadow:0 3px 15px #0005;
+}
+#languageSwitch button{
+    padding:9px 13px;border-radius:22px;color:#ffeaf1;
+    background:transparent;font-size:12px;font-weight:700;transition:.2s;
+}
+#languageSwitch button.active{background:var(--pink);color:var(--green)}
+
+/* ПОДАРОЧНАЯ УПАКОВКА */
+#intro{
+    position:fixed;inset:0;z-index:999;width:100%;height:100vh;height:100dvh;
+    overflow:hidden;background:#063e40;display:flex;align-items:center;justify-content:center;
+}
+.wrap-half{
+    position:absolute;top:0;width:50%;height:100%;overflow:hidden;z-index:2;
+    transition:transform 1.5s cubic-bezier(.7,0,.2,1);
+}
+.wrap-half img{position:absolute;top:0;width:200%;height:100%;max-width:none;object-fit:cover}
+.wrap-half.left{left:0}
+.wrap-half.left img{left:0}
+.wrap-half.right{right:0}
+.wrap-half.right img{left:-100%}
+#intro.opening .wrap-half.left{transform:translateX(-110%)}
+#intro.opening .wrap-half.right{transform:translateX(110%)}
+.tear-flash{
+    position:absolute;z-index:5;left:50%;top:0;width:5px;height:100%;
+    background:white;box-shadow:0 0 15px white,0 0 40px #ffb6d0,0 0 80px #ffb6d0;
+    opacity:0;transform:scaleY(0);pointer-events:none;
+}
+#intro.opening .tear-flash{animation:tearFlash .8s ease-out}
+@keyframes tearFlash{
+    0%{opacity:0;transform:scaleY(0)}
+    25%{opacity:1;transform:scaleY(1)}
+    100%{opacity:0;transform:scaleY(1)}
+}
+.open-label{
+    position:absolute;z-index:10;top:74%;left:50%;transform:translate(-50%,-50%);
+    padding:17px 27px;background:linear-gradient(135deg,#ffe3eb,#f3a9c1,#e98eae);
+    color:#174536;border-radius:40px;font-size:13px;font-weight:700;
+    letter-spacing:2px;white-space:nowrap;cursor:pointer;
+    box-shadow:0 0 15px #ffb6d0,0 0 30px #ff9fc5,0 0 55px #ff9fc566;
+    animation:labelGlow 2s infinite ease-in-out;transition:opacity .4s,transform .4s;
+}
+.open-label:hover{transform:translate(-50%,-50%) scale(1.1)}
+@keyframes labelGlow{
+    0%,100%{box-shadow:0 0 15px #ffb6d0,0 0 30px #ff9fc5}
+    50%{box-shadow:0 0 25px #ffb6d0,0 0 50px #ff9fc5,0 0 80px #ff9fc566}
+}
+#intro.opening .open-label{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+
+/* ОСНОВНАЯ СТРАНИЦА */
+#main{
+    position:relative;min-height:100vh;background:transparent;
+    padding:65px 20px;text-align:center;
+}
+.photo-background{
+    position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:0 5px;
+}
+.photo-column{
+    display:flex;flex-direction:column;gap:7px;min-width:0;
+    height:calc(100vh + 200px);transform:translateY(-80px);
+}
+.photo-column:nth-child(even){transform:translateY(-150px)}
+.photo-column:nth-child(3n){transform:translateY(-40px)}
+.background-photo{
+    display:block;width:100%;height:225px;flex-shrink:0;object-fit:cover;
+    border-radius:9px;opacity:.9;border:2px solid #f3a9c155;
+    box-shadow:0 5px 20px #00000066;filter:saturate(.9);
+}
+.photo-column:nth-child(odd) .background-photo:nth-child(odd){transform:rotate(-2deg)}
+.photo-column:nth-child(even) .background-photo:nth-child(odd){transform:rotate(2deg)}
+.special-photo{
+    pointer-events:auto;cursor:pointer;width:100%;height:260px;flex-shrink:0;
+    object-fit:cover;opacity:1;border:4px solid #f3a9c1;border-radius:12px;
+    box-shadow:0 0 18px #f3a9c1,0 0 35px #f3a9c188,0 8px 25px #00000088;
+    filter:saturate(1.2) brightness(1.08);transform:rotate(2deg) scale(1.04);
+    position:relative;z-index:2;transition:.3s;
+}
+.special-photo:hover{
+    transform:rotate(0deg) scale(1.09);filter:saturate(1.3) brightness(1.2);
+    box-shadow:0 0 25px #f3a9c1,0 0 55px #f3a9c1;
+}
+#main::before{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(rgba(9,43,32,.65),rgba(9,43,32,.78));
+}
+.content{position:relative;z-index:3;pointer-events:none}
+.card{pointer-events:none}
+.card video,.card audio,.card .popper,.card .envelope,.card button,.card a{pointer-events:auto}
+.main-title{
+    font-family:'Pacifico',cursive;color:var(--pink);
+    font-size:clamp(32px,6vw,55px);margin-bottom:15px;
+}
+.subtitle{color:#f6dce5;max-width:500px;margin:0 auto 35px;line-height:1.8;font-size:14px}
+.card{
+    position:relative;width:min(100%,520px);padding:30px 25px;
+    background:#ffffff0d;border:1px solid #f3a9c144;border-radius:25px;
+    margin:18px auto;backdrop-filter:blur(10px);box-shadow:0 10px 35px #071c1520;
+}
+.card h2{color:var(--pink);margin-bottom:18px;font-size:21px}
+.card p{line-height:1.8;font-size:14px}
+.pink-button{
+    padding:14px 27px;border-radius:30px;background:var(--pink);
+    color:var(--green);font-weight:700;margin-top:20px;transition:.2s;
+}
+.pink-button:hover{transform:scale(1.05)}
+.popper{display:inline-block;font-size:75px;margin:20px;cursor:pointer;transition:.3s}
+.popper:hover{transform:rotate(-20deg) scale(1.15)}
+#popperText{color:var(--pink-light);margin-top:10px}
+video{width:100%;max-height:450px;border-radius:16px;margin-top:18px;background:#071c15}
+.video-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0 12px}
+.video-tab{
+    flex:1;min-width:110px;padding:12px 10px;border-radius:20px;
+    background:#ffffff12;border:1px solid #f3a9c155;color:var(--pink-light);
+    font-size:12px;font-weight:700;line-height:1.5;transition:.25s;
+}
+.video-tab:hover{background:#f3a9c133;transform:translateY(-2px)}
+.video-tab.active{
+    background:var(--pink);color:var(--green);border-color:var(--pink);
+    box-shadow:0 0 18px #f3a9c155;
+}
+#karaokeVideo{
+    display:block;width:100%;max-height:450px;margin-top:12px;
+    border-radius:16px;background:#071c15;border:1px solid #f3a9c144;
+}
+.karaoke-description{color:var(--pink-light);font-size:12px;margin-top:12px;line-height:1.6}
+.envelope{display:inline-block;font-size:85px;cursor:pointer;margin:15px;transition:.4s}
+.envelope:hover{transform:scale(1.15) rotate(-8deg)}
+.letter{
+    display:none;text-align:left;background:var(--cream);color:var(--green);
+    border-radius:15px;padding:25px;margin-top:20px;line-height:1.9;font-size:14px;
+}
+.letter.show{display:block;animation:appear .7s ease}
+@keyframes appear{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+footer{color:#f3a9c1;font-size:12px;margin-top:35px}
+
+/* ЛЕПЕСТКИ */
+#petalLayer{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.petal{
+    position:absolute;left:0;top:0;width:var(--size);height:calc(var(--size)*1.5);
+    border-radius:85% 5% 85% 5%;background:var(--color);
+    box-shadow:0 0 8px var(--color),0 0 17px var(--color),0 0 28px var(--color);
+    opacity:0;will-change:transform,opacity;animation:petalFlight var(--duration) linear forwards;
+}
+.petal::after{
+    content:"";position:absolute;width:1.5px;height:75%;left:50%;top:12%;
+    background:rgba(255,255,255,.65);transform:rotate(25deg);border-radius:100%;
+}
+@keyframes petalFlight{
+    0%{opacity:0;transform:translate3d(0,0,0) rotate(0) scale(.6)}
+    5%{opacity:1}
+    25%{opacity:1;transform:translate3d(calc(var(--drift-x)*.2),calc(var(--fall-y)*.25),0) rotate(var(--spin-1)) scale(1)}
+    50%{opacity:1;transform:translate3d(calc(var(--drift-x)*.55),calc(var(--fall-y)*.5),0) rotate(var(--spin-2)) scale(1.05)}
+    75%{opacity:.95;transform:translate3d(calc(var(--drift-x)*.8),calc(var(--fall-y)*.75),0) rotate(var(--spin-3)) scale(.98)}
+    100%{opacity:0;transform:translate3d(var(--drift-x),var(--fall-y),0) rotate(var(--spin-4)) scale(.9)}
+}
+
+/* АНИМАЦИЯ УКРАИНСКОЙ СЕКРЕТНОЙ ФОТОГРАФИИ */
+#ukSecretScene{
+    position:fixed;inset:0;z-index:15000;display:none;
+    align-items:center;justify-content:center;overflow:hidden;
+    background:rgba(0,0,0,.92);backdrop-filter:blur(9px);
+}
+#ukSecretScene.active{display:flex}
+#ukSecretContent{
+    position:relative;width:min(88vw,650px);height:min(75vh,480px);
+    display:flex;align-items:center;justify-content:center;
+}
+#ukSecretPhoto{
+    position:absolute;max-width:100%;max-height:100%;width:auto;height:auto;
+    object-fit:contain;border:5px solid var(--pink);border-radius:18px;
+    box-shadow:0 0 35px #f3a9c1,0 0 80px #f3a9c188;
+    opacity:0;transform:scale(.15) rotate(-12deg);
+}
+#ukSecretScene.photo-open #ukSecretPhoto{animation:secretPhotoAppear .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes secretPhotoAppear{
+    0%{opacity:0;transform:scale(.15) rotate(-12deg)}
+    70%{opacity:1;transform:scale(1.08) rotate(3deg)}
+    100%{opacity:1;transform:scale(1) rotate(0)}
+}
+#rocket{
+    position:absolute;left:-180px;top:10%;z-index:4;font-size:75px;
+    opacity:0;transform:rotate(45deg);filter:drop-shadow(0 0 12px orange);
+}
+#ukSecretScene.rocket-launch #rocket{animation:rocketFlight 1.6s ease-in forwards}
+@keyframes rocketFlight{
+    0%{opacity:0;left:-180px;top:5%;transform:rotate(45deg) scale(.7)}
+    10%{opacity:1}
+    80%{opacity:1}
+    100%{opacity:1;left:52%;top:48%;transform:rotate(45deg) scale(1.1)}
+}
+
+/* НОВОЕ: РАКЕТА ИСЧЕЗАЕТ В МОМЕНТ ПОПАДАНИЯ */
+#ukSecretScene.rocket-hit #rocket{
+    animation:none!important;
+    opacity:0!important;
+    visibility:hidden;
+}
+
+#explosion{
+    position:absolute;z-index:5;font-size:30px;opacity:0;
+    pointer-events:none;transform:scale(.1);
+}
+#ukSecretScene.exploding #explosion{animation:bigExplosion .9s ease-out forwards}
+@keyframes bigExplosion{
+    0%{opacity:0;transform:scale(.1)}
+    20%{opacity:1;transform:scale(1.5)}
+    55%{opacity:1;transform:scale(4)}
+    100%{opacity:0;transform:scale(7)}
+}
+#ukSecretScene.exploding #ukSecretPhoto{animation:photoBlow .65s ease-in forwards}
+@keyframes photoBlow{
+    0%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}
+    30%{opacity:1;transform:scale(1.12) rotate(5deg);filter:brightness(4)}
+    100%{opacity:0;transform:scale(.2) rotate(35deg);filter:brightness(5)}
+}
+#ukSecretVideo{
+    position:absolute;width:100%;height:100%;max-height:100%;
+    object-fit:contain;border:3px solid var(--pink);border-radius:18px;
+    background:#000;opacity:0;transform:scale(.7);
+    box-shadow:0 0 35px #f3a9c1;
+}
+#ukSecretScene.video-show #ukSecretVideo{
+    animation:videoAppear .8s ease-out forwards;
+}
+@keyframes videoAppear{
+    from{opacity:0;transform:scale(.7)}
+    to{opacity:1;transform:scale(1)}
+}
+#ukSecretClose{
+    position:absolute;top:18px;right:18px;z-index:10;
+    width:42px;height:42px;border-radius:50%;
+    background:var(--pink);color:var(--green);font-size:27px;font-weight:bold;
+    transition:left .25s ease,right .25s ease;
+}
+
+/* НОВОЕ: КРЕСТИК СЛЕВА, КОГДА ПОЯВИЛОСЬ ВИДЕО */
+#ukSecretScene.video-show #ukSecretClose{
+    left:18px;
+    right:auto;
+}
+
+#ukSecretCaption{
+    position:absolute;bottom:5%;left:10%;right:10%;z-index:8;
+    color:#ffeaf1;text-align:center;font-size:14px;
+    text-shadow:0 2px 8px #000;
+}
+
+/* ПАСХАЛКА */
+#easterEgg{
+    position:fixed;inset:0;z-index:10000;display:none;
+    align-items:center;justify-content:center;padding:18px;
+    background:rgba(0,0,0,.88);backdrop-filter:blur(9px);overflow-y:auto;
+}
+#easterEgg.active{display:flex;animation:appear .4s ease}
+.easter-window{
+    position:relative;width:min(100%,650px);max-height:94vh;overflow-y:auto;
+    padding:28px 22px;border:2px solid var(--pink);border-radius:25px;
+    background:linear-gradient(145deg,#123d30,#071f19);
+    box-shadow:0 0 35px #f3a9c155;text-align:center;
+}
+.close-easter{
+    position:sticky;top:0;float:right;z-index:5;width:36px;height:36px;
+    border-radius:50%;background:var(--pink);color:var(--green);
+    font-size:23px;font-weight:bold;
+}
+.easter-heading{font-family:'Pacifico',cursive;font-size:clamp(25px,5vw,38px);color:var(--pink);margin:15px 0}
+.easter-intro{line-height:1.8;font-size:14px;color:#ffeaf1;margin-bottom:20px}
+
+/* ПОЧЁТНЫЙ КАРАУЛ */
+#parade{
+    position:relative;height:165px;overflow:hidden;margin:15px 0;border-radius:15px;
+    background:linear-gradient(180deg,#244e40 0%,#173c30 65%,#102d23 100%);
+    border:2px solid #6b947d;border-bottom:5px solid #f3a9c1;
+    box-shadow:inset 0 0 25px #00000055;
+}
+#parade::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 100%,#d2e8c522,transparent 65%),
+    linear-gradient(90deg,#00000022,transparent 25%,transparent 75%,#00000022);
+    pointer-events:none;
+}
+.parade-ground{
+    position:absolute;bottom:0;left:0;width:100%;height:25px;
+    background:linear-gradient(#263b30,#101c16);border-top:2px solid #82927b66;z-index:2;
+}
+.soldier{
+    position:absolute;bottom:19px;width:48px;height:112px;left:var(--slot);
+    z-index:3;transform:translateX(-130px);
+    animation:soldierEnter 1.25s cubic-bezier(.2,.8,.25,1) forwards;
+    animation-delay:var(--delay);
+}
+.soldier:nth-of-type(1){--slot:7%;--delay:0s}
+.soldier:nth-of-type(2){--slot:29%;--delay:.55s}
+.soldier:nth-of-type(3){--slot:51%;--delay:1.1s}
+.soldier:nth-of-type(4){--slot:73%;--delay:1.65s}
+@keyframes soldierEnter{
+    0%{transform:translateX(-130px)}
+    75%{transform:translateX(5px)}
+    100%{transform:translateX(0)}
+}
+.soldier-figure{
+    position:absolute;inset:0;transform-origin:bottom center;
+    animation:soldierMarchBody .35s ease-in-out 4;animation-delay:var(--delay);
+}
+@keyframes soldierMarchBody{
+    0%,100%{transform:translateY(0) rotate(0)}
+    25%{transform:translateY(-4px) rotate(-2deg)}
+    50%{transform:translateY(0) rotate(0)}
+    75%{transform:translateY(-4px) rotate(2deg)}
+}
+.soldier-head{
+    position:absolute;width:24px;height:27px;left:12px;top:20px;
+    background:#d7a47b;border-radius:45% 45% 42% 42%;border:1px solid #8e684d;z-index:3;
+}
+.soldier-head::after{
+    content:"";position:absolute;width:5px;height:3px;right:4px;top:13px;
+    border-radius:50%;background:#34251d;box-shadow:-9px 0 #34251d;
+}
+.soldier-helmet{
+    position:absolute;width:31px;height:17px;left:8px;top:12px;z-index:4;
+    background:linear-gradient(145deg,#82936a,#465b3c 75%);
+    border:2px solid #303f2d;border-radius:17px 17px 5px 5px;
+    box-shadow:inset 0 3px 4px #c4d29a55;
+}
+.soldier-helmet::after{
+    content:"";position:absolute;left:-3px;bottom:-3px;width:33px;height:4px;
+    border-radius:5px;background:#35452e;
+}
+.soldier-neck{position:absolute;left:19px;top:43px;width:10px;height:9px;background:#bd8b65;z-index:2}
+.soldier-torso{
+    position:absolute;left:8px;top:48px;width:32px;height:39px;z-index:3;
+    background:linear-gradient(90deg,#465b3d,#75865a 45%,#465b3d);
+    border:2px solid #35442f;border-radius:8px 8px 5px 5px;
+    box-shadow:inset 0 0 6px #c0d09a33;
+}
+.soldier-torso::before{
+    content:"";position:absolute;top:17px;left:-1px;width:30px;height:5px;
+    background:#b3a078;border-top:1px solid #e1d0a1;border-bottom:1px solid #66573b;
+}
+.soldier-torso::after{
+    content:"";position:absolute;top:5px;right:4px;width:8px;height:9px;
+    border:1px solid #34432c;background:#66794d;border-radius:2px;
+}
+.soldier-arm{
+    position:absolute;top:51px;width:9px;height:29px;
+    background:linear-gradient(90deg,#465a3b,#819065);
+    border:1px solid #34432d;border-radius:7px;transform-origin:50% 5px;z-index:2;
+}
+.soldier-arm.left{left:3px;transform:rotate(12deg)}
+.soldier-arm.right{right:2px;transform:rotate(-12deg)}
+.soldier-leg{
+    position:absolute;top:83px;width:12px;height:24px;
+    background:linear-gradient(90deg,#384a33,#66784e);
+    border:1px solid #293729;border-radius:3px 3px 2px 2px;
+    transform-origin:top center;z-index:1;
+}
+.soldier-leg.left{left:12px;animation:legMarch .35s ease-in-out 4;animation-delay:var(--delay)}
+.soldier-leg.right{right:10px;animation:legMarchReverse .35s ease-in-out 4;animation-delay:var(--delay)}
+@keyframes legMarch{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
+@keyframes legMarchReverse{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg)}}
+.soldier-boot{position:absolute;bottom:-1px;width:17px;height:7px;background:#20231c;border-radius:3px 6px 3px 3px}
+.soldier-leg.left .soldier-boot{left:-2px}
+.soldier-leg.right .soldier-boot{right:-2px}
+.soldier-arm.saluting{
+    top:51px;right:0;width:9px;height:29px;transform-origin:50% 5px;
+    animation:saluteArm .65s ease-in-out 4.5s forwards;
+}
+@keyframes saluteArm{
+    0%{transform:rotate(-12deg)}
+    55%{transform:rotate(-125deg)}
+    75%{transform:rotate(-112deg)}
+    100%{transform:rotate(-120deg)}
+}
+.soldier-hand{
+    position:absolute;width:10px;height:9px;left:-1px;top:-5px;
+    border-radius:5px;background:#d7a47b;border:1px solid #8e684d;
+}
+.soldier-shadow{position:absolute;bottom:-4px;left:3px;width:43px;height:7px;background:#00000055;border-radius:50%;filter:blur(3px)}
+.salute-text{
+    position:absolute;width:100%;top:10px;left:0;color:var(--pink-light);
+    font-size:13px;font-weight:700;opacity:0;z-index:4;text-shadow:0 2px 5px #000;
+    animation:saluteAppear .7s ease 4.5s forwards;
+}
+@keyframes saluteAppear{to{opacity:1}}
+
+/* ПЕРЕВОРОТ ФОТО */
+.flip-scene{perspective:1000px;width:min(100%,390px);height:260px;margin:18px auto 25px}
+.flip-card{
+    position:relative;width:100%;height:100%;transform-style:preserve-3d;
+    transition:transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+.flip-card.flipped{transform:rotateY(180deg)}
+.flip-front,.flip-back{
+    position:absolute;inset:0;backface-visibility:hidden;border:4px solid var(--pink);
+    border-radius:18px;overflow:hidden;box-shadow:0 0 25px #f3a9c177;
+}
+.flip-front img{width:100%;height:100%;object-fit:cover}
+.flip-back{
+    transform:rotateY(180deg);display:flex;flex-direction:column;
+    justify-content:center;padding:20px;background:linear-gradient(145deg,#f3a9c1,#ffe1eb);color:#123d30;
+}
+.flip-back .big-secret{font-size:34px;margin-bottom:12px}
+.flip-back p{font-size:15px;font-weight:700;line-height:1.6}
+
+/* СТАТИСТИКА */
+.stats-title{color:var(--pink);font-size:22px;margin:15px 0}
+.stat-item{
+    text-align:left;padding:15px 17px;margin:11px 0;border-radius:15px;
+    background:#ffffff0d;border:1px solid #f3a9c155;line-height:1.65;font-size:13px;
+}
+.stat-question{color:#ffd2df;font-weight:700;margin-bottom:5px}
+.stat-answer{color:white;font-size:15px;font-weight:700}
+.ranking{padding:17px;margin-top:12px;border-radius:16px;background:#f3a9c11c;border:1px solid #f3a9c177;text-align:left}
+.ranking h3{color:var(--pink);margin-bottom:12px;text-align:center}
+.ranking p{line-height:2;font-size:14px}
+.masak-link{color:#ffb8d0;text-decoration:underline;text-decoration-thickness:2px;font-weight:700;cursor:pointer;transition:.2s}
+.masak-link:hover{color:white;text-shadow:0 0 12px #ff8fba}
+.final-masak{margin-top:12px;padding:13px;border-radius:12px;background:#f3a9c122;text-align:center;line-height:1.8}
+
+/* ОКНО С ВОПРОСОМ */
+#masakQuestion{
+    position:fixed;inset:0;z-index:11000;display:none;
+    align-items:center;justify-content:center;padding:20px;
+    background:#000000cc;backdrop-filter:blur(8px);
+}
+#masakQuestion.active{display:flex;animation:appear .3s ease}
+.question-box{
+    width:min(100%,430px);padding:30px 22px;text-align:center;
+    background:linear-gradient(145deg,#164b39,#09271d);
+    border:2px solid var(--pink);border-radius:24px;box-shadow:0 0 35px #f3a9c155;
+}
+.question-box h2{font-family:'Pacifico',cursive;color:var(--pink);font-size:27px;margin-bottom:15px}
+.question-box p{line-height:1.7;margin-bottom:20px;font-size:14px}
+.question-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.question-buttons button{
+    flex:1;min-width:110px;padding:14px 20px;border-radius:30px;
+    background:var(--pink);color:var(--green);font-weight:700;transition:.2s;
+}
+.question-buttons button:hover{transform:scale(1.07);background:#ffd2df}
+
+/* ГАЛЕРЕЯ */
+#masakGallery{
+    position:fixed;inset:0;z-index:12000;display:none;
+    align-items:center;justify-content:center;padding:18px;
+    background:#000000ed;backdrop-filter:blur(10px);overflow-y:auto;
+}
+#masakGallery.active{display:flex;animation:appear .4s ease}
+.gallery-box{
+    position:relative;width:min(100%,850px);padding:25px 18px;
+    border:2px solid var(--pink);border-radius:24px;
+    background:linear-gradient(145deg,#123d30,#071f19);
+    text-align:center;box-shadow:0 0 35px #f3a9c155;
+}
+.gallery-box h2{color:var(--pink);font-family:'Pacifico',cursive;font-size:30px;margin:12px 0}
+.gallery-box>p{color:#ffeaf1;font-size:13px;margin-bottom:20px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.gallery-photo{
+    width:100%;height:230px;object-fit:cover;border-radius:14px;
+    border:2px solid var(--pink);box-shadow:0 0 15px #f3a9c133;transition:.25s;cursor:pointer;
+}
+.gallery-photo:hover{transform:scale(1.025);box-shadow:0 0 22px #f3a9c1}
+.gallery-photo:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,400px);justify-self:center}
+
+/* ПРОСМОТР ФОТО */
+#photoViewer{
+    position:fixed;inset:0;z-index:13000;display:none;
+    align-items:center;justify-content:center;padding:20px;background:#000000ed;
+}
+#photoViewer.active{display:flex}
+#photoViewer img{
+    max-width:95vw;max-height:88vh;object-fit:contain;
+    border:3px solid var(--pink);border-radius:15px;box-shadow:0 0 30px #f3a9c177;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+@media(max-width:600px){
+    .open-label{top:74%;font-size:11px;padding:15px 22px}
+    .card{padding:25px 18px}
+    .photo-background{grid-template-columns:repeat(4,1fr);gap:4px;padding:0 3px}
+    .photo-column{gap:4px;height:calc(100vh + 150px);transform:translateY(-60px)}
+    .photo-column:nth-child(even){transform:translateY(-110px)}
+    .photo-column:nth-child(3n){transform:translateY(-30px)}
+    .background-photo{width:100%;height:165px;opacity:.75;border-radius:6px;border-width:1px}
+    .special-photo{height:200px;border-width:3px}
+    .easter-window{padding:22px 14px;max-height:92vh}
+    .flip-scene{height:230px}
+    .gallery-grid{grid-template-columns:1fr}
+    .gallery-photo{height:260px}
+    .gallery-photo:last-child:nth-child(odd){grid-column:auto;width:100%}
+    #parade{height:150px}
+    .soldier{width:39px;height:103px;transform:translateX(-110px)}
+    .soldier:nth-of-type(1){--slot:4%}
+    .soldier:nth-of-type(2){--slot:27%}
+    .soldier:nth-of-type(3){--slot:50%}
+    .soldier:nth-of-type(4){--slot:73%}
+    .soldier-head{left:10px;width:21px;height:24px}
+    .soldier-helmet{left:6px;width:29px}
+    .soldier-neck{left:16px}
+    .soldier-torso{left:5px;width:29px}
+    .soldier-torso::before{width:27px}
+    .soldier-arm.left{left:0}
+    .soldier-arm.right{right:0}
+    .soldier-leg.left{left:9px}
+    .soldier-leg.right{right:8px}
+    .salute-text{font-size:10px;top:7px}
+    .video-tabs{gap:6px}
+    .video-tab{min-width:95px;padding:11px 7px;font-size:10px}
+    #languageSwitch{top:10px;right:10px}
+    #ukSecretContent{width:92vw;height:65vh}
+    #rocket{font-size:58px}
+    #ukSecretCaption{font-size:12px;bottom:7%}
+}
+</style>
+</head>
+
+<body>
+
+<div id="languageSwitch">
+    <button id="ruButton" class="active" onclick="setLanguage('ru')">RU</button>
+    <button id="ukButton" onclick="setLanguage('uk')">UA</button>
+</div>
+
+<section id="intro">
+    <div class="wrap-half left"><img src="image.webp" alt="Подарочная упаковка"></div>
+    <div class="wrap-half right"><img src="image.webp" alt="Подарочная упаковка"></div>
+    <div class="tear-flash"></div>
+    <div class="open-label" id="openLabel" onclick="openGift()">♡ ОТКРОЙ МЕНЯ ♡</div>
+</section>
+
+<div id="petalLayer" class="hidden"></div>
+
+<section id="main" class="hidden">
+    <div class="photo-background" id="photoBackground">
+        <div class="photo-column"></div><div class="photo-column"></div>
+        <div class="photo-column"></div><div class="photo-column"></div>
+        <div class="photo-column"></div><div class="photo-column"></div>
+    </div>
+
+    <div class="content">
+        <h1 class="main-title" id="mainTitle">С праздником! ♡</h1>
+        <p class="subtitle" id="subtitle">Сегодня всё внимание только тебе! Поэтому приготовься к небольшому сюрпризу</p>
+
+        <div class="card">
+            <h2 id="popperHeading">БА-БАХ! 🎉</h2>
+            <p id="popperInstruction">Нажми на хлопушку и пусть будет побольше радости!</p>
+            <div class="popper" onclick="celebrate()">🎉</div>
+            <p id="popperText">Жми, не стесняйся 😁</p>
+        </div>
+
+        <div class="card">
+            <h2 id="videoHeading">Небольшое послание</h2>
+            <p id="videoIntro">Тут для тебя кое-что подготовлено</p>
+            <video controls playsinline preload="metadata">
+                <source src="video.mp4" type="video/mp4">
+                Твой браузер не поддерживает видео.
+            </video>
+        </div>
+
+        <div class="card">
+            <h2 id="karaokeHeading">Ну а теперь немного музыки 🎵</h2>
+            <p id="karaokeIntro">Выбирай видео и пой!</p>
+            <div class="video-tabs">
+                <button class="video-tab active" onclick="changeKaraoke('karaoke1.mp4',this,0)">❤️МАСАК❤️</button>
+                <button class="video-tab" onclick="changeKaraoke('karaoke2.mp4',this,1)" id="karaokeTab2">Тряхнём стариной</button>
+                <button class="video-tab" onclick="changeKaraoke('karaoke3.mp4',this,2)" id="karaokeTab3">пена идет плакать</button>
+            </div>
+            <video id="karaokeVideo" controls playsinline preload="metadata">
+                <source src="karaoke1.mp4" type="video/mp4">
+                Твой браузер не поддерживает видео.
+            </video>
+            <p class="karaoke-description" id="karaokeDescription">Сейчас играет: ❤️МАСАК❤️</p>
+        </div>
+
+        <div class="card">
+            <h2 id="lastHeading">И последнее</h2>
+            <p id="lastIntro">Кажется, я кое-что забыл тебе сказать.</p>
+            <div class="envelope" onclick="openLetter()">💌</div>
+            <p id="envelopeHint">Нажми на конвертик</p>
+            <div class="letter" id="letter">
+                <h3 id="letterHeading" style="margin-bottom:15px;color:#d77d9e;">Для тебя</h3>
+                <span id="letterText">
+                    Желаю тебе море улыбок, побольше счастливых
+                    моментов, исполнения самых заветных желаний
+                    и людей рядом, с которыми всегда тепло и весело.
+                    <br><br>
+                    Оставайся такой же замечательной, искренней
+                    и неповторимой.
+                    <br><br>
+                    Пусть каждый день приносит что-нибудь хорошее,
+                    а поводов улыбаться будет намного больше,
+                    чем поводов грустить!
+                    <br><br>
+                    ты просто невероятная девушка, умеешь столько всего,
+                    что аж границ не сосчитать, ты просто супер
+                    <br><br>
+                    С праздником тебя! 🌷
+                </span>
+            </div>
+        </div>
+        <footer id="footerText">Сделано с любовью и небольшим количеством конфетти</footer>
+    </div>
+</section>
+
+<!-- УКРАИНСКАЯ СЕКРЕТНАЯ АНИМАЦИЯ -->
+<div id="ukSecretScene">
+    <button id="ukSecretClose" onclick="closeUkSecret()">×</button>
+    <div id="ukSecretContent">
+        <img id="ukSecretPhoto" src="ukrphoto5.jpg" alt="Секретна фотографія">
+        <div id="rocket">🚀</div>
+        <div id="explosion">💥</div>
+        <video id="ukSecretVideo" controls playsinline preload="metadata">
+            <source src="urkvideo.mp4" type="video/mp4">
+            Ваш браузер не підтримує відео.
+        </video>
+    </div>
+    <div id="ukSecretCaption">Секретний об'єкт виявлено...</div>
+</div>
+
+<!-- ОКНО ПАСХАЛКИ -->
+<div id="easterEgg">
+    <div class="easter-window">
+        <button class="close-easter" onclick="closeEasterEgg()">×</button>
+        <h2 class="easter-heading" id="easterHeading">СЕКРЕТНАЯ ОПЕРАЦИЯ</h2>
+        <p class="easter-intro" id="easterIntro">Так, кажется, обнаружен секретный объект... Подождите, к нему уже выдвигается почётный караул!</p>
+
+        <div id="parade">
+            <div class="soldier"><div class="soldier-figure">
+                <div class="soldier-helmet"></div><div class="soldier-head"></div><div class="soldier-neck"></div>
+                <div class="soldier-arm left"></div><div class="soldier-arm right saluting"><div class="soldier-hand"></div></div>
+                <div class="soldier-torso"></div><div class="soldier-leg left"><div class="soldier-boot"></div></div>
+                <div class="soldier-leg right"><div class="soldier-boot"></div></div>
+            </div><div class="soldier-shadow"></div></div>
+
+            <div class="soldier"><div class="soldier-figure">
+                <div class="soldier-helmet"></div><div class="soldier-head"></div><div class="soldier-neck"></div>
+                <div class="soldier-arm left"></div><div class="soldier-arm right saluting"><div class="soldier-hand"></div></div>
+                <div class="soldier-torso"></div><div class="soldier-leg left"><div class="soldier-boot"></div></div>
+                <div class="soldier-leg right"><div class="soldier-boot"></div></div>
+            </div><div class="soldier-shadow"></div></div>
+
+            <div class="soldier"><div class="soldier-figure">
+                <div class="soldier-helmet"></div><div class="soldier-head"></div><div class="soldier-neck"></div>
+                <div class="soldier-arm left"></div><div class="soldier-arm right saluting"><div class="soldier-hand"></div></div>
+                <div class="soldier-torso"></div><div class="soldier-leg left"><div class="soldier-boot"></div></div>
+                <div class="soldier-leg right"><div class="soldier-boot"></div></div>
+            </div><div class="soldier-shadow"></div></div>
+
+            <div class="soldier"><div class="soldier-figure">
+                <div class="soldier-helmet"></div><div class="soldier-head"></div><div class="soldier-neck"></div>
+                <div class="soldier-arm left"></div><div class="soldier-arm right saluting"><div class="soldier-hand"></div></div>
+                <div class="soldier-torso"></div><div class="soldier-leg left"><div class="soldier-boot"></div></div>
+                <div class="soldier-leg right"><div class="soldier-boot"></div></div>
+            </div><div class="soldier-shadow"></div></div>
+
+            <div class="salute-text" id="saluteText">ОБЪЕКТ ОБНАРУЖЕН. ОТДАТЬ ЧЕСТЬ! 🫡</div>
+            <div class="parade-ground"></div>
+        </div>
+
+        <p class="easter-intro" id="paradeCaption">Почётный караул выполняет торжественный разворот фотографии...</p>
+
+        <div class="flip-scene">
+            <div class="flip-card" id="flipCard">
+                <div class="flip-front"><img id="secretPhoto" src="photo5.jpg" alt="Секретное фото"></div>
+                <div class="flip-back">
+                    <div class="big-secret">🫡</div>
+                    <p id="flipBackText">Ого, ты нашла пасхалку!<br><br>А что тут у нас?<br>А у нас тут твои итоги из Discord!<br><br>Давай же глянем, что там:</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="discordStats" class="hidden">
+            <h2 class="stats-title" id="statsHeading">📊 ТВОИ ИТОГИ DISCORD</h2>
+            <div class="stat-item">
+                <div class="stat-question" id="statQuestion1">Количество часов в Притоке?</div>
+                <div class="stat-answer" id="statAnswer1">♾️ БЕСКОНЕЧНОСТЬ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-question" id="statQuestion2">Количество озвученных видео?</div>
+                <div class="stat-answer" id="statAnswer2">🎙️ ГРАНИЦЫ ПОКА НЕ НАБЛЮДАЕТСЯ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-question" id="statQuestion3">Количество проведённого времени в голосовых каналах Притока?</div>
+                <div class="stat-answer" id="statAnswer3">💀 ТЫ ВООБЩЕ СПАТЬ ЛОЖИШЬСЯ?</div>
+            </div>
+            <div class="ranking">
+                <h3 id="rankingHeading">🏆 ЛЮБИМЫЕ ЛЮДИ</h3>
+                <p id="rank1">🥇 1 место — Масак</p>
+                <p id="rank2">🥈 2 место — Масак</p>
+                <p id="rank3">🥉 3 место — Масак</p>
+                <div class="final-masak">
+                    <span id="finalMasakText">Ну и заключительное место занимает неожиданный гость...</span>
+                    <br><br>
+                    🎺 <a class="masak-link" onclick="showMasakQuestion()">МАСАК</a> 🎺
+                    <br><small id="masakHint">Нажми на него... если осмелишься.</small>
+                </div>
+            </div>
+            <p id="statsDisclaimer" style="margin-top:20px;color:#ffd2df;font-size:13px;line-height:1.7;">
+                Статистика проверена независимыми экспертами. Достоверность — 146%.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div id="masakQuestion">
+    <div class="question-box">
+        <h2 id="questionHeading">Так-так-так... 👀</h2>
+        <p id="questionText">Вы уверены, что хотите посмотреть его секретные фотки?<br><br>Предупреждаем: увиденное невозможно развидеть.</p>
+        <div class="question-buttons">
+            <button onclick="openMasakGallery()" id="yesButton1">ДА</button>
+            <button onclick="openMasakGallery()" id="yesButton2">ДА</button>
+        </div>
+    </div>
+</div>
+
+<div id="masakGallery">
+    <div class="gallery-box">
+        <button class="close-easter" onclick="closeMasakGallery()">×</button>
+        <h2 id="galleryHeading">СЕКРЕТНЫЙ АРХИВ МАСАКА</h2>
+        <p id="galleryIntro">Доступ предоставлен. Держись. 🤨</p>
+        <div class="gallery-grid">
+            <img src="masak1.jpg" class="gallery-photo" alt="Секретное фото Масак 1" onclick="viewPhoto(this.src)">
+            <img src="masak2.jpg" class="gallery-photo" alt="Секретное фото Масак 2" onclick="viewPhoto(this.src)">
+            <img src="masak3.jpg" class="gallery-photo" alt="Секретное фото Масак 3" onclick="viewPhoto(this.src)">
+            <img src="masak4.jpg" class="gallery-photo" alt="Секретное фото Масак 4" onclick="viewPhoto(this.src)">
+            <img src="masak5.jpg" class="gallery-photo" alt="Секретное фото Масак 5" onclick="viewPhoto(this.src)">
+        </div>
+        <p id="galleryFooter" style="margin-top:20px;color:#ffd2df;">Спасибо за просмотр. Масак предупреждён. 🫡</p>
+    </div>
+</div>
+
+<div id="photoViewer" onclick="closePhotoViewer()">
+    <img id="viewerImage" src="" alt="Увеличенное фото">
+</div>
+
+<script>
+const translations = {
+    ru: {
+        openLabel:"♡ ОТКРОЙ МЕНЯ ♡",
+        mainTitle:"С праздником! ♡",
+        subtitle:"Сегодня всё внимание только тебе!<br>Поэтому приготовься к небольшому сюрпризу",
+        popperHeading:"БА-БАХ! 🎉",
+        popperInstruction:"Нажми на хлопушку и пусть будет побольше радости!",
+        popperMessages:["УРААА! 🎉","Побольше счастья! 💗","Лови лепестки! 😁","Сегодня всё для тебя! 🌷","Улыбнись! ♡","Ты заслуживаешь самого лучшего! ✨"],
+        popperDefault:"Жми, не стесняйся 😁",
+        videoHeading:"Небольшое послание",
+        videoIntro:"Тут для тебя кое-что подготовлено",
+        karaokeHeading:"Ну а теперь немного музыки 🎵",
+        karaokeIntro:"Выбирай видео и пой!",
+        karaokeTab2:"Тряхнём стариной",
+        karaokeTab3:"пена идет плакать",
+        lastHeading:"И последнее",
+        lastIntro:"Кажется, я кое-что забыл тебе сказать.",
+        envelopeHint:"Нажми на конвертик",
+        letterHeading:"Для тебя",
+        letter:`Желаю тебе море улыбок, побольше счастливых
+            моментов, исполнения самых заветных желаний
+            и людей рядом, с которыми всегда тепло и весело.
+            <br><br>
+            Оставайся такой же замечательной, искренней
+            и неповторимой.
+            <br><br>
+            Пусть каждый день приносит что-нибудь хорошее,
+            а поводов улыбаться будет намного больше,
+            чем поводов грустить!
+            <br><br>
+            ты просто невероятная девушка, умеешь столько всего,
+            что аж границ не сочитать, ты просто супер
+            <br><br>
+            С праздником тебя! 🌷`,
+        footer:"Сделано с любовью и небольшим количеством конфетти",
+        playing:"Сейчас играет: ",
+        easterHeading:"СЕКРЕТНАЯ ОПЕРАЦИЯ",
+        easterIntro:"Так, кажется, обнаружен секретный объект...<br>Подождите, к нему уже выдвигается почётный караул!",
+        salute:"ОБЪЕКТ ОБНАРУЖЕН. ОТДАТЬ ЧЕСТЬ! 🫡",
+        paradeStart:"Почётный караул выходит на построение...",
+        paradeDone:"ФОТОГРАФИЯ РАЗВЁРНУТА. ДОКЛАДЫВАЕМ ОБСТАНОВКУ! 🫡",
+        flipBack:"Ого, ты нашла пасхалку!<br><br>А что тут у нас?<br>А у нас тут твои итоги из Discord!<br><br>Давай же глянем, что там:",
+        statsHeading:"📊 ТВОИ ИТОГИ DISCORD",
+        statQuestion1:"Количество часов в Притоке?",
+        statAnswer1:"♾️ БЕСКОНЕЧНОСТЬ",
+        statQuestion2:"Количество озвученных видео?",
+        statAnswer2:"🎙️ ГРАНИЦЫ ПОКА НЕ НАБЛЮДАЕТСЯ",
+        statQuestion3:"Количество проведённого времени в голосовых каналах Притока?",
+        statAnswer3:"💀 ТЫ ВООБЩЕ СПАТЬ ЛОЖИШЬСЯ?",
+        rankingHeading:"🏆 ЛЮБИМЫЕ ЛЮДИ",
+        rank1:"🥇 1 место — Масак",
+        rank2:"🥈 2 место — Масак",
+        rank3:"🥉 3 место — Масак",
+        finalMasak:"Ну и заключительное место занимает<br>неожиданный гость...",
+        masakHint:"Нажми на него... если осмелишься.",
+        statsDisclaimer:"Статистика проверена независимыми экспертами.<br>Достоверность — 146%.",
+        questionHeading:"Так-так-так... 👀",
+        questionText:"Вы уверены, что хотите посмотреть его секретные фотки?<br><br>Предупреждаем: увиденное невозможно развидеть.",
+        yes:"ДА",
+        galleryHeading:"СЕКРЕТНЫЙ АРХИВ МАСАКА",
+        galleryIntro:"Доступ предоставлен. Держись. 🤨",
+        galleryFooter:"Спасибо за просмотр. Масак предупреждён. 🫡",
+        masak:"МАСАК"
+    },
+    uk: {
+        openLabel:"♡ ВІДКРИЙ МЕНЕ ♡",
+        mainTitle:"Зі святом! ♡",
+        subtitle:"Сьогодні вся увага тільки тобі!<br>Тож готуйся до маленького сюрпризу",
+        popperHeading:"БА-БАХ! 🎉",
+        popperInstruction:"Натисни на хлопавку — нехай радості буде якомога більше!",
+        popperMessages:["УРААА! 🎉","Більше щастя! 💗","Лови пелюстки! 😁","Сьогодні все для тебе! 🌷","Усміхнися! ♡","Ти заслуговуєш на найкраще! ✨"],
+        popperDefault:"Тисни, не соромся 😁",
+        videoHeading:"Невеличке послання",
+        videoIntro:"Тут для тебе дещо підготовлено",
+        karaokeHeading:"А тепер трохи музики 🎵",
+        karaokeIntro:"Обирай відео та співай!",
+        karaokeTab2:"Згадаємо минуле",
+        karaokeTab3:"піна йде плакати",
+        lastHeading:"І наостанок",
+        lastIntro:"Здається, я дещо забув тобі сказати.",
+        envelopeHint:"Натисни на конвертик",
+        letterHeading:"Для тебе",
+        letter:`Бажаю тобі море усмішок, побільше щасливих
+            моментів, здійснення найзаповітніших бажань
+            і людей поруч, з якими завжди тепло та весело.
+            <br><br>
+            Залишайся такою ж чудовою, щирою
+            та неповторною.
+            <br><br>
+            Нехай кожен день приносить щось хороше,
+            а приводів усміхатися буде набагато більше,
+            ніж приводів сумувати!
+            <br><br>
+            Ти просто неймовірна дівчина, вмієш стільки всього,
+            що аж не перелічити. Ти просто супер!
+            <br><br>
+            Зі святом тебе! 🌷`,
+        footer:"Створено з любов’ю та невеликою кількістю конфеті",
+        playing:"Зараз грає: ",
+        easterHeading:"СЕКРЕТНА ОПЕРАЦІЯ",
+        easterIntro:"Так, здається, виявлено секретний об'єкт...<br>Зачекайте, до нього вже вирушає почесна варта!",
+        salute:"ОБ'ЄКТ ВИЯВЛЕНО. ВІДДАТИ ЧЕСТЬ! 🫡",
+        paradeStart:"Почесна варта виходить на шикування...",
+        paradeDone:"ФОТОГРАФІЮ РОЗГОРНУТО. ДОПОВІДАЄМО ОБСТАНОВКУ! 🫡",
+        flipBack:"Ого, ти знайшла пасхалку!<br><br>А що це в нас тут?<br>А тут твої підсумки з Discord!<br><br>Ну ж бо подивімося:",
+        statsHeading:"📊 ТВОЇ ПІДСУМКИ DISCORD",
+        statQuestion1:"Кількість годин у Притоку?",
+        statAnswer1:"♾️ НЕСКІНЧЕННІСТЬ",
+        statQuestion2:"Кількість озвучених відео?",
+        statAnswer2:"🎙️ МЕЖ ПОКИ НЕ ПОМІЧЕНО",
+        statQuestion3:"Скільки часу проведено в голосових каналах Притоку?",
+        statAnswer3:"💀 ТИ ВЗАГАЛІ ЛЯГАЄШ СПАТИ?",
+        rankingHeading:"🏆 УЛЮБЛЕНІ ЛЮДИ",
+        rank1:"🥇 1 місце — Масак",
+        rank2:"🥈 2 місце — Масак",
+        rank3:"🥉 3 місце — Масак",
+        finalMasak:"А останнє місце посідає<br>неочікуваний гість...",
+        masakHint:"Натисни на нього... якщо наважишся.",
+        statsDisclaimer:"Статистику перевірили незалежні експерти.<br>Достовірність — 146%.",
+        questionHeading:"Так-так-так... 👀",
+        questionText:"Ви впевнені, що хочете подивитися його секретні фото?<br><br>Попереджаємо: побачене вже не розбачити.",
+        yes:"ТАК",
+        galleryHeading:"СЕКРЕТНИЙ АРХІВ МАСАКА",
+        galleryIntro:"Доступ надано. Тримайся. 🤨",
+        galleryFooter:"Дякуємо за перегляд. Масака попереджено. 🫡",
+        masak:"МАСАК"
+    }
+};
+
+let currentLanguage = "ru";
+let currentKaraokeIndex = 0;
+const karaokeFiles = ["karaoke1.mp4","karaoke2.mp4","karaoke3.mp4"];
+
+function setLanguage(language) {
+    currentLanguage = language;
+    const t = translations[language];
+
+    document.documentElement.lang = language === "uk" ? "uk" : "ru";
+    document.getElementById("ruButton").classList.toggle("active",language==="ru");
+    document.getElementById("ukButton").classList.toggle("active",language==="uk");
+
+    const set = (id,value) => {
+        const element = document.getElementById(id);
+        if(element) element.innerHTML = value;
+    };
+
+    set("openLabel",t.openLabel);
+    set("mainTitle",t.mainTitle);
+    set("subtitle",t.subtitle);
+    set("popperHeading",t.popperHeading);
+    set("popperInstruction",t.popperInstruction);
+    set("popperText",t.popperDefault);
+    set("videoHeading",t.videoHeading);
+    set("videoIntro",t.videoIntro);
+    set("karaokeHeading",t.karaokeHeading);
+    set("karaokeIntro",t.karaokeIntro);
+    set("karaokeTab2",t.karaokeTab2);
+    set("karaokeTab3",t.karaokeTab3);
+    set("lastHeading",t.lastHeading);
+    set("lastIntro",t.lastIntro);
+    set("envelopeHint",t.envelopeHint);
+    set("letterHeading",t.letterHeading);
+    set("letterText",t.letter);
+    set("footerText",t.footer);
+
+    set("easterHeading",t.easterHeading);
+    set("easterIntro",t.easterIntro);
+    set("saluteText",t.salute);
+    set("flipBackText",t.flipBack);
+    set("statsHeading",t.statsHeading);
+    set("statQuestion1",t.statQuestion1);
+    set("statAnswer1",t.statAnswer1);
+    set("statQuestion2",t.statQuestion2);
+    set("statAnswer2",t.statAnswer2);
+    set("statQuestion3",t.statQuestion3);
+    set("statAnswer3",t.statAnswer3);
+    set("rankingHeading",t.rankingHeading);
+    set("rank1",t.rank1);
+    set("rank2",t.rank2);
+    set("rank3",t.rank3);
+    set("finalMasakText",t.finalMasak);
+    set("masakHint",t.masakHint);
+    set("statsDisclaimer",t.statsDisclaimer);
+    set("questionHeading",t.questionHeading);
+    set("questionText",t.questionText);
+    set("yesButton1",t.yes);
+    set("yesButton2",t.yes);
+    set("galleryHeading",t.galleryHeading);
+    set("galleryIntro",t.galleryIntro);
+    set("galleryFooter",t.galleryFooter);
+
+    document.querySelector(".masak-link").textContent = t.masak;
+    document.getElementById("karaokeDescription").textContent =
+        t.playing + document.querySelectorAll(".video-tab")[currentKaraokeIndex].textContent.trim();
+
+    buildPhotoBackground(language);
+
+    document.getElementById("secretPhoto").src =
+        language === "uk" ? "ukrphoto5.jpg" : "photo5.jpg";
+
+    if(document.getElementById("easterEgg").classList.contains("active")){
+        document.getElementById("paradeCaption").textContent =
+            document.getElementById("flipCard").classList.contains("flipped")
+            ? t.paradeDone : t.paradeStart;
+    }
+}
+
+/* ФОТОКОЛЛАЖ */
+function buildPhotoBackground(language) {
+    const columns = document.querySelectorAll(".photo-column");
+
+    const ruPhotos = [
+        ["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo1.jpg","photo2.jpg"],
+        ["photo3.jpg","photo4.jpg","photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg"],
+        ["photo2.jpg","photo1.jpg","photo5.jpg","photo3.jpg","photo2.jpg","photo1.jpg"],
+        ["photo4.jpg","photo3.jpg","photo2.jpg","photo1.jpg","photo4.jpg","photo3.jpg"],
+        ["photo1.jpg","photo4.jpg","photo3.jpg","photo2.jpg","photo1.jpg","photo4.jpg"],
+        ["photo3.jpg","photo2.jpg","photo1.jpg","photo4.jpg","photo3.jpg","photo2.jpg"]
+    ];
+
+    const ukPhotos = [
+        ["ukrphoto1.jpg","ukrphoto2.jpg","ukrphoto3.jpg","ukrphoto4.jpg","ukrphoto1.jpg","ukrphoto2.jpg"],
+        ["ukrphoto3.jpg","ukrphoto4.jpg","ukrphoto1.jpg","ukrphoto2.jpg","ukrphoto3.jpg","ukrphoto4.jpg"],
+        ["ukrphoto2.jpg","ukrphoto1.jpg","ukrphoto5.jpg","ukrphoto3.jpg","ukrphoto2.jpg","ukrphoto1.jpg"],
+        ["ukrphoto4.jpg","ukrphoto3.jpg","ukrphoto2.jpg","ukrphoto1.jpg","ukrphoto4.jpg","ukrphoto3.jpg"],
+        ["ukrphoto1.jpg","ukrphoto4.jpg","ukrphoto3.jpg","ukrphoto2.jpg","ukrphoto1.jpg","ukrphoto4.jpg"],
+        ["ukrphoto3.jpg","ukrphoto2.jpg","ukrphoto1.jpg","ukrphoto4.jpg","ukrphoto3.jpg","ukrphoto2.jpg"]
+    ];
+
+    const photos = language === "uk" ? ukPhotos : ruPhotos;
+
+    columns.forEach((column,columnIndex) => {
+        column.innerHTML = "";
+        photos[columnIndex].forEach((photo,index) => {
+            const img = document.createElement("img");
+            img.src = photo;
+
+            if(columnIndex === 2 && index === 2) {
+                img.className = "background-photo special-photo";
+                img.alt = language === "uk" ? "Секретне фото" : "Секретная фотография";
+                img.title = language === "uk"
+                    ? "Здається, тут щось заховано..."
+                    : "Кажется, тут что-то спрятано...";
+                img.onclick = language === "uk" ? openUkSecret : openEasterEgg;
+            } else {
+                img.className = "background-photo";
+                img.alt = "";
+            }
+            column.appendChild(img);
+        });
+    });
+}
+
+/* ОТКРЫТИЕ ПОДАРКА */
+let opened = false;
+function openGift() {
+    if(opened) return;
+    opened = true;
+    const intro = document.getElementById("intro");
+    intro.classList.add("opening");
+
+    setTimeout(() => {
+        intro.classList.add("hidden");
+        document.getElementById("main").classList.remove("hidden");
+        document.getElementById("petalLayer").classList.remove("hidden");
+        window.scrollTo(0,0);
+        startPetalStream();
+    },1700);
+}
+
+/* ЛЕПЕСТКИ */
+const petalColors = ["#ff83b5","#ffb2d0","#ffd7e5","#f3a9c1","#ffffff","#b7ffc9","#80e9a7","#e88bb2"];
+function random(min,max){return Math.random()*(max-min)+min}
+
+function createPetal() {
+    const layer = document.getElementById("petalLayer");
+    const petal = document.createElement("div");
+    petal.className = "petal";
+
+    const size = random(23,36);
+    const duration = random(4.2,5.2);
+    const startX = random(-30,window.innerWidth+30);
+    const startY = random(-120,-10);
+    const driftX = random(-160,160);
+    const fallY = window.innerHeight+180-startY;
+    const color = petalColors[Math.floor(Math.random()*petalColors.length)];
+
+    petal.style.left = startX+"px";
+    petal.style.top = startY+"px";
+    petal.style.setProperty("--size",size+"px");
+    petal.style.setProperty("--color",color);
+    petal.style.setProperty("--duration",duration+"s");
+    petal.style.setProperty("--drift-x",driftX+"px");
+    petal.style.setProperty("--fall-y",fallY+"px");
+    petal.style.setProperty("--spin-1",random(-100,100)+"deg");
+    petal.style.setProperty("--spin-2",random(-250,250)+"deg");
+    petal.style.setProperty("--spin-3",random(-500,500)+"deg");
+    petal.style.setProperty("--spin-4",random(-850,850)+"deg");
+
+    layer.appendChild(petal);
+    petal.addEventListener("animationend",()=>petal.remove(),{once:true});
+}
+
+function startPetalStream() {
+    const streamInterval = setInterval(()=>{
+        for(let i=0;i<5;i++) createPetal();
+    },100);
+    setTimeout(()=>clearInterval(streamInterval),5000);
+}
+
+/* ХЛОПУШКА */
+function celebrate() {
+    const messages = translations[currentLanguage].popperMessages;
+    document.getElementById("popperText").innerText =
+        messages[Math.floor(Math.random()*messages.length)];
+    startPetalStream();
+}
+
+/* ПИСЬМО */
+function openLetter() {
+    document.getElementById("letter").classList.toggle("show");
+}
+
+/* ПЕРЕКЛЮЧЕНИЕ ВИДЕО */
+function changeKaraoke(videoFile,button,index) {
+    currentKaraokeIndex = index;
+    const video = document.getElementById("karaokeVideo");
+    const buttons = document.querySelectorAll(".video-tab");
+
+    video.pause();
+    video.src = videoFile;
+    video.load();
+
+    buttons.forEach(tab=>tab.classList.remove("active"));
+    button.classList.add("active");
+
+    document.getElementById("karaokeDescription").textContent =
+        translations[currentLanguage].playing + button.textContent.trim();
+}
+
+/* УКРАИНСКАЯ РАКЕТА И ВЗРЫВ */
+let ukSecretRunning = false;
+let ukSecretTimers = [];
+
+function clearUkSecretTimers() {
+    ukSecretTimers.forEach(timer=>clearTimeout(timer));
+    ukSecretTimers = [];
+}
+
+function openUkSecret() {
+    if(ukSecretRunning) return;
+    ukSecretRunning = true;
+
+    const scene = document.getElementById("ukSecretScene");
+    const photo = document.getElementById("ukSecretPhoto");
+    const video = document.getElementById("ukSecretVideo");
+    const caption = document.getElementById("ukSecretCaption");
+
+    clearUkSecretTimers();
+    video.pause();
+    video.currentTime = 0;
+    video.classList.remove("video-show");
+
+    scene.classList.remove(
+        "rocket-launch",
+        "rocket-hit",
+        "exploding",
+        "video-show",
+        "photo-open"
+    );
+
+    photo.src = "ukrphoto5.jpg";
+    photo.style.display = "block";
+    caption.textContent = "Секретний об'єкт виявлено...";
+
+    scene.classList.add("active");
+    void scene.offsetWidth;
+    scene.classList.add("photo-open");
+
+    ukSecretTimers.push(setTimeout(()=>{
+        scene.classList.add("rocket-launch");
+        caption.textContent = "УВАГА! ЩОСЬ ЛЕТИТЬ! 🚀";
+    },1200));
+
+    /* ПОПАДАНИЕ: РАКЕТА ИСЧЕЗАЕТ, НАЧИНАЕТСЯ ВЗРЫВ */
+    ukSecretTimers.push(setTimeout(()=>{
+        scene.classList.add("rocket-hit");
+        scene.classList.add("exploding");
+        caption.textContent = "БА-БАХ!!! 💥";
+    },2800));
+
+    ukSecretTimers.push(setTimeout(()=>{
+        photo.style.display = "none";
+        scene.classList.add("video-show");
+        caption.textContent = "А ОСЬ І СЮРПРИЗ! 🇺🇦";
+        video.classList.add("video-show");
+
+        /* Видео появляется с кнопкой воспроизведения */
+        video.pause();
+        video.currentTime = 0;
+    },3550));
+}
+
+function closeUkSecret() {
+    const scene = document.getElementById("ukSecretScene");
+    const video = document.getElementById("ukSecretVideo");
+
+    clearUkSecretTimers();
+    video.pause();
+    video.currentTime = 0;
+
+    scene.classList.remove(
+        "active",
+        "photo-open",
+        "rocket-launch",
+        "rocket-hit",
+        "exploding",
+        "video-show"
+    );
+
+    video.classList.remove("video-show");
+    ukSecretRunning = false;
+}
+
+/* ПАСХАЛКА ДЛЯ РУССКОЙ ВЕРСИИ */
+let easterEggOpened = false;
+let flipTimer = null;
+
+function openEasterEgg() {
+    if(easterEggOpened) return;
+    easterEggOpened = true;
+
+    const egg = document.getElementById("easterEgg");
+    const flipCard = document.getElementById("flipCard");
+    const stats = document.getElementById("discordStats");
+    const caption = document.getElementById("paradeCaption");
+    const t = translations[currentLanguage];
+
+    egg.classList.add("active");
+    flipCard.classList.remove("flipped");
+    stats.classList.add("hidden");
+    caption.textContent = t.paradeStart;
+
+    clearTimeout(flipTimer);
+    flipTimer = setTimeout(()=>{
+        flipCard.classList.add("flipped");
+        caption.textContent = t.paradeDone;
+        setTimeout(()=>{
+            stats.classList.remove("hidden");
+            stats.scrollIntoView({behavior:"smooth",block:"nearest"});
+        },900);
+    },5700);
+}
+
+function closeEasterEgg() {
+    document.getElementById("easterEgg").classList.remove("active");
+    document.getElementById("masakQuestion").classList.remove("active");
+    easterEggOpened = false;
+    clearTimeout(flipTimer);
+}
+
+function showMasakQuestion() {
+    document.getElementById("masakQuestion").classList.add("active");
+}
+
+function openMasakGallery() {
+    document.getElementById("masakQuestion").classList.remove("active");
+    document.getElementById("masakGallery").classList.add("active");
+}
+
+function closeMasakGallery() {
+    document.getElementById("masakGallery").classList.remove("active");
+}
+
+function viewPhoto(src) {
+    document.getElementById("viewerImage").src = src;
+    document.getElementById("photoViewer").classList.add("active");
+}
+
+function closePhotoViewer() {
+    document.getElementById("photoViewer").classList.remove("active");
+}
+
+/* ЗАКРЫТИЕ ОКОН ПО ESC */
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+        closePhotoViewer();
+        closeMasakGallery();
+        document.getElementById("masakQuestion").classList.remove("active");
+        closeEasterEgg();
+        closeUkSecret();
+    }
+});
+
+/* НЕ ЗАКРЫВАЕМ ГАЛЕРЕЮ ПРИ НАЖАТИИ НА САМО ФОТО */
+document.querySelector(".gallery-box").addEventListener("click",event=>{
+    event.stopPropagation();
+});
+
+/* ИНИЦИАЛИЗАЦИЯ */
+buildPhotoBackground("ru");
+setLanguage("ru");
+</script>
+
+</body>
+</html>
